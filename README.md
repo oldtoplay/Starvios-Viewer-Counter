@@ -4,6 +4,12 @@ Aplicativo independente para acompanhar a quantidade de espectadores de uma tran
 
 > **Projeto independente:** não é um produto oficial da Starvios e não possui vínculo, patrocínio ou endosso da plataforma.
 
+> ❤️ **Apoie um streamer e seus projetos**
+>
+> Se o Starvios Viewer Counter é útil para suas lives, considere apoiar o trabalho do **OldToPlay**. Sua contribuição voluntária ajuda a manter este projeto e desenvolver novas ferramentas gratuitas para a comunidade.
+>
+> **[Apoiar via Pix no LivePix](https://livepix.gg/oldtoplay)**
+
 ## Recursos
 
 - Consulta da quantidade de espectadores da transmissão configurada.
