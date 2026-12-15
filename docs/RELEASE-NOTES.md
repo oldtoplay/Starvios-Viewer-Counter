@@ -1,25 +1,44 @@
-# Starvios Viewer Counter — primeira versão pública
+# Starvios Viewer Counter v1.0.0
 
-Esta é a primeira versão pública do Starvios Viewer Counter.
+Esta é a primeira versão pública estável do Starvios Viewer Counter.
 
-## O que está incluído
+## Recursos
 
-- Aplicativo Windows para consultar o número de espectadores de uma transmissão Starvios.
-- Widget local para uso como Browser Source no OBS Studio.
-- Personalização da fonte, tamanho, cor, plano de fundo e exibição do logotipo.
-- Integração com a área de notificação do Windows.
-- Janela **Sobre** com os canais do OldToPlay.
+- Aplicativo Windows independente para consultar a quantidade de espectadores de uma transmissão Starvios.
+- Widget local para uso como fonte de navegador no OBS Studio.
+- Atualização automática do contador a cada 10 segundos.
+- Personalização de fonte, tamanho, cor do texto, plano de fundo e exibição do logotipo.
+- Servidor local para o OBS, com controle pela janela e pela bandeja do Windows.
+- Janela Sobre com os canais do desenvolvedor OldToPlay.
+- Layout compacto com contador e acesso à janela Sobre na lateral dos controles.
 
-## Pacotes
+## Downloads
 
-- **ZIP Windows x64:** contém o aplicativo compilado no modo onedir e todos os arquivos necessários. Extraia a pasta inteira antes de executar.
-- **EXE standalone:** executável independente, compilado no modo onefile.
+- **ZIP Windows x64:** aplicativo completo, incluindo a pasta `_internal` e recursos. Extraia a pasta inteira antes de executar.
+- **EXE standalone:** versão em executável único.
 
-## Observações
+## Primeiros passos
 
-- Informe o identificador atual da transmissão no campo `ID da transmissão (_stream)`.
-- Não há garantia de que o STREAM_ID seja permanente. Consulte o guia de obtenção do identificador se o contador parar de funcionar.
-- O aplicativo é independente e não é um produto oficial da Starvios.
-- O executável não possui assinatura digital de código; o Windows pode exibir avisos de reputação para aplicativos novos.
+1. Baixe e extraia o ZIP, ou baixe o EXE standalone.
+2. Execute o aplicativo.
+3. Obtenha o identificador atual `_stream` da transmissão ao vivo e informe-o no aplicativo.
+4. Clique em **TESTAR CONEXÃO**.
+5. Para usar no OBS Studio, inicie o servidor e adicione uma fonte **Navegador** com a URL `http://127.0.0.1:8766/`.
 
-Consulte o README e a pasta `docs/` para instruções completas.
+## Compatibilidade e segurança
+
+- Distribuição compilada para Windows x64.
+- Não é necessário instalar Python para utilizar os pacotes compilados.
+- O executável não possui assinatura digital de código; o Windows pode exibir avisos de reputação para aplicativos novos. Baixe somente desta Release e não desative os recursos de segurança do Windows.
+
+## Observação sobre o STREAM_ID
+
+Não há garantia de que o identificador `_stream` seja permanente. Se o contador deixar de funcionar, consulte novamente a transmissão ao vivo na Starvios e verifique o valor atual. Veja o guia [Como obter o ID da transmissão](COMO-OBTER-ID.md).
+
+## Projeto independente
+
+Starvios Viewer Counter é um projeto independente, desenvolvido por OldToPlay. Não é um produto oficial da plataforma Starvios nem possui vínculo, patrocínio ou endosso dela.
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo `LICENSE` na raiz do repositório.
