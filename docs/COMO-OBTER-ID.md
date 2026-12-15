@@ -1,0 +1,30 @@
+# Como obter o ID da transmissão (_stream)
+
+O aplicativo consulta a quantidade de espectadores usando um identificador técnico enviado pela página da transmissão à API da Starvios. No desenvolvimento, a chamada observada utilizava o endpoint RPC `collaboration_viewer_count` e enviava o campo `_stream` no corpo da requisição.
+
+## Consultar pelo navegador
+
+1. Abra a página do canal na Starvios enquanto a transmissão estiver ao vivo.
+2. Abra as ferramentas de desenvolvedor do navegador (geralmente `F12`).
+3. Acesse a aba **Network / Rede**.
+4. Selecione o filtro **Fetch/XHR** para exibir requisições feitas pela página.
+5. Atualize a página da transmissão, se necessário, e procure uma requisição relacionada a `collaboration_viewer_count`.
+6. Selecione a requisição do tipo POST e abra a seção **Payload** (ou **Request**).
+7. Localize o campo `_stream`. Copie somente o valor associado a esse campo.
+8. Cole o valor no campo **ID da transmissão (_stream)** do Starvios Viewer Counter e clique em **TESTAR CONEXÃO**.
+
+Os nomes das abas e a apresentação dos dados podem variar entre navegadores. O identificador deve ser obtido da requisição da transmissão ao vivo; não use a URL pública do canal como se fosse o ID.
+
+## Importante: estabilidade do STREAM_ID
+
+Não há garantia de que esse identificador seja permanente. Durante o desenvolvimento, não foi possível confirmar se o `STREAM_ID` é fixo por streamer/canal ou se está vinculado à chave de transmissão ou a outro identificador interno da plataforma.
+
+Se o contador ou o widget deixar de funcionar:
+
+1. Acesse novamente o canal na Starvios enquanto estiver ao vivo.
+2. Repita a verificação no painel Network / Rede.
+3. Copie o valor atual do campo `_stream`.
+4. Atualize o identificador no aplicativo.
+5. Clique em **TESTAR CONEXÃO** para verificar se a consulta voltou a funcionar.
+
+Essa alteração pode decorrer de mudanças internas da plataforma e não necessariamente de um defeito no aplicativo.
