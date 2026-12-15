@@ -112,12 +112,16 @@ jobs:
           "tag=$tag" >> $env:GITHUB_OUTPUT
 
       - name: Publish GitHub Release
-        if: github.event_name == 'push' || inputs.publish_release == true
+        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
+          if ([string]::IsNullOrWhiteSpace($env:RELEASE_TAG)) {
+            throw "Tag de Release ausente. A publicação foi interrompida."
+          }
+
           gh release create $env:RELEASE_TAG `
             "dist/Starvios-Viewer-Counter-Windows-x64.zip" `
             "dist/Starvios-Viewer-Counter-Standalone.exe" `
