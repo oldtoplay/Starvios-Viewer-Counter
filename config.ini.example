@@ -1,0 +1,10 @@
+[GENERAL]
+stream_id =
+font_family = Arial
+font_size = 64
+font_color = #ffffff
+background_mode = transparent
+background_color = #000000
+show_logo = false
+logo_size = 64
+server_port = 8766
