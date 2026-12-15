@@ -326,12 +326,12 @@ class StarviosViewerApp:
             font=("Arial", 8)
         ).grid(row=7, column=1, sticky="w", padx=8)
 
-        # Coluna lateral com informações do desenvolvedor e links do OldToPlay.
+        # Painel lateral: contador de espectadores e acesso à janela Sobre.
         info_panel = tk.Frame(
             settings,
             bg="#252832",
-            padx=12,
-            pady=10
+            padx=14,
+            pady=14
         )
         info_panel.grid(
             row=0,
@@ -344,46 +344,59 @@ class StarviosViewerApp:
 
         tk.Label(
             info_panel,
-            text="DESENVOLVIDO POR",
-            font=("Arial", 8, "bold"),
+            text="ESPECTADORES",
+            font=("Arial", 9, "bold"),
             fg="#9ca3af",
             bg="#252832"
-        ).pack(anchor="w")
+        ).pack(anchor="center", pady=(8, 4))
+
+        self.viewer_label = tk.Label(
+            info_panel,
+            text="--",
+            font=("Arial", 42, "bold"),
+            fg="#d946ef",
+            bg="#252832"
+        )
+        self.viewer_label.pack(anchor="center", pady=(0, 6))
+
+        self.update_label = tk.Label(
+            info_panel,
+            text="Atualização automática: 10 segundos",
+            font=("Arial", 8),
+            fg="#9ca3af",
+            bg="#252832",
+            wraplength=190,
+            justify="center"
+        )
+        self.update_label.pack(anchor="center", pady=(0, 14))
 
         tk.Label(
             info_panel,
-            text="OldToPlay",
-            font=("Arial", 14, "bold"),
-            fg="#d946ef",
-            bg="#252832"
-        ).pack(anchor="w", pady=(3, 10))
+            text="Starvios Viewer Counter\\nProjeto independente",
+            font=("Arial", 8),
+            fg="#6b7280",
+            bg="#252832",
+            justify="center"
+        ).pack(anchor="center", pady=(0, 10))
 
-        social_links = [
-            ("starvios.com/oldtoplay", "https://starvios.com/oldtoplay"),
-            ("twitch.tv/oldtoplay", "https://twitch.tv/oldtoplay"),
-            ("kick.com/oldtoplay", "https://kick.com/oldtoplay"),
-            ("youtube.com/@oldtoplay", "https://youtube.com/@oldtoplay"),
-            ("tiktok.com/@oldtoplay", "https://tiktok.com/@oldtoplay"),
-        ]
+        self.about_button = tk.Button(
+            info_panel,
+            text="SOBRE",
+            command=self.show_about,
+            bg="#17191f",
+            fg="#ffffff",
+            activebackground="#374151",
+            activeforeground="#ffffff",
+            font=("Arial", 9, "bold"),
+            relief="flat",
+            padx=14,
+            pady=8,
+            cursor="hand2"
+        )
+        self.about_button.pack(fill="x", side="bottom")
 
-        for label, url in social_links:
-            link = tk.Label(
-                info_panel,
-                text=label,
-                font=("Arial", 8, "underline"),
-                fg="#d946ef",
-                bg="#252832",
-                cursor="hand2",
-                anchor="w"
-            )
-            link.pack(anchor="w", pady=3)
-            link.bind(
-                "<Button-1>",
-                lambda event, target=url: webbrowser.open(target)
-            )
-
-        # Mantém os controles à esquerda em largura compacta e reserva
-        # a terceira coluna para o painel do desenvolvedor.
+        # Mantém os controles à esquerda e reserva a terceira coluna
+        # para o contador e o botão Sobre.
         settings.columnconfigure(0, weight=0)
         settings.columnconfigure(1, weight=0)
         settings.columnconfigure(2, weight=1, minsize=210)
@@ -497,68 +510,6 @@ class StarviosViewerApp:
         )
         self.copy_url_button.pack(fill="x")
 
-        # Contador
-        preview = tk.Frame(
-            main,
-            bg="#252832",
-            padx=12,
-            pady=10
-        )
-        preview.pack(fill="x")
-
-        tk.Label(
-            preview,
-            text="ESPECTADORES",
-            font=("Arial", 8, "bold"),
-            fg="#9ca3af",
-            bg="#252832"
-        ).pack()
-
-        self.viewer_label = tk.Label(
-            preview,
-            text="--",
-            font=("Arial", 36, "bold"),
-            fg="#d946ef",
-            bg="#252832"
-        )
-        self.viewer_label.pack(pady=5)
-
-        self.update_label = tk.Label(
-            main,
-            text="Atualização automática: 10 segundos",
-            font=("Arial", 8),
-            fg="#9ca3af",
-            bg="#17191f"
-        )
-        self.update_label.pack(anchor="w", pady=10)
-
-        # Rodapé: identificação do projeto e acesso às informações.
-        footer = tk.Frame(main, bg="#17191f")
-        footer.pack(side="bottom", fill="x")
-
-        tk.Label(
-            footer,
-            text="Starvios Viewer Counter | Projeto independente",
-            font=("Arial", 8),
-            fg="#6b7280",
-            bg="#17191f"
-        ).pack(side="left", anchor="w")
-
-        self.about_button = tk.Button(
-            footer,
-            text="SOBRE",
-            command=self.show_about,
-            bg="#252832",
-            fg="#ffffff",
-            activebackground="#374151",
-            activeforeground="#ffffff",
-            font=("Arial", 8, "bold"),
-            relief="flat",
-            padx=14,
-            pady=5,
-            cursor="hand2"
-        )
-        self.about_button.pack(side="right", anchor="e")
 
     # --------------------------------------------------
     # SOBRE
