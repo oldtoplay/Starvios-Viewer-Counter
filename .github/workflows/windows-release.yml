@@ -48,7 +48,8 @@ jobs:
       - name: Build onedir package
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean --onedir --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onedir" --workpath "build/onedir" --specpath "build/spec-onedir" --add-data "assets;assets" --add-data "widget;widget" app/main.py
+          $root = (Get-Location).Path
+          pyinstaller --noconfirm --clean --onedir --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onedir" --workpath "build/onedir" --specpath "build/spec-onedir" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
 
           $packageDir = "dist/onedir/Starvios Viewer Counter"
           if (!(Test-Path $packageDir)) {
@@ -61,7 +62,8 @@ jobs:
       - name: Build standalone executable
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean --onefile --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onefile" --workpath "build/onefile" --specpath "build/spec-onefile" --add-data "assets;assets" --add-data "widget;widget" app/main.py
+          $root = (Get-Location).Path
+          pyinstaller --noconfirm --clean --onefile --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onefile" --workpath "build/onefile" --specpath "build/spec-onefile" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
 
           $exe = "dist/onefile/Starvios Viewer Counter.exe"
           if (!(Test-Path $exe)) {
