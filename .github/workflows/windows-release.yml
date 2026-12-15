@@ -1,0 +1,123 @@
+name: Build and publish Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão (ex.: 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+      publish_release:
+        description: "Publicar oficialmente uma Release após a compilação?"
+        required: true
+        default: false
+        type: boolean
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Windows packages
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Validate Python source
+        run: |
+          python -m py_compile app/main.py app/api.py app/config.py app/server.py
+
+      - name: Build onedir package
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onedir --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onedir" --workpath "build/onedir" --specpath "build/spec-onedir" --add-data "assets;assets" --add-data "widget;widget" app/main.py
+
+          $packageDir = "dist/onedir/Starvios Viewer Counter"
+          if (!(Test-Path $packageDir)) {
+            throw "A pasta compilada onedir não foi encontrada."
+          }
+
+          Copy-Item "config.ini.example" (Join-Path $packageDir "config.ini")
+          Compress-Archive -Path $packageDir -DestinationPath "dist/Starvios-Viewer-Counter-Windows-x64.zip" -Force
+
+      - name: Build standalone executable
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onefile" --workpath "build/onefile" --specpath "build/spec-onefile" --add-data "assets;assets" --add-data "widget;widget" app/main.py
+
+          $exe = "dist/onefile/Starvios Viewer Counter.exe"
+          if (!(Test-Path $exe)) {
+            throw "O executável standalone não foi encontrado."
+          }
+
+          Copy-Item $exe "dist/Starvios-Viewer-Counter-Standalone.exe"
+
+      - name: Upload test packages
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release == false
+        uses: actions/upload-artifact@v4
+        with:
+          name: Starvios-Viewer-Counter-Windows-test
+          path: |
+            dist/Starvios-Viewer-Counter-Windows-x64.zip
+            dist/Starvios-Viewer-Counter-Standalone.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Determine release tag
+        if: github.event_name == 'push' || inputs.publish_release == true
+        id: release
+        shell: pwsh
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:EVENT_NAME -eq "push") {
+            $tag = $env:REF_NAME
+          } else {
+            $version = $env:VERSION_INPUT.Trim()
+            if ($version.StartsWith("v")) {
+              $tag = $version
+            } else {
+              $tag = "v$version"
+            }
+          }
+
+          if ($tag -notmatch '^v\d+\.\d+\.\d+$') {
+            throw "Versão inválida. Use o formato vMAJOR.MINOR.PATCH, por exemplo v1.0.0."
+          }
+
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' || inputs.publish_release == true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release create $env:RELEASE_TAG `
+            "dist/Starvios-Viewer-Counter-Windows-x64.zip" `
+            "dist/Starvios-Viewer-Counter-Standalone.exe" `
+            --repo $env:GITHUB_REPOSITORY `
+            --title "Starvios Viewer Counter $env:RELEASE_TAG" `
+            --notes-file "docs/RELEASE-NOTES.md" `
+            --target main
