@@ -20,8 +20,9 @@ class StarviosViewerApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Starvios Viewer Counter")
-        self.root.geometry("620x800")
-        self.root.minsize(580, 740)
+        # Abre com altura suficiente para exibir todos os controles sem redimensionamento.
+        self.root.geometry("700x930")
+        self.root.minsize(660, 900)
         self.root.configure(bg="#17191f")
 
         self.config = load_config()
@@ -325,7 +326,67 @@ class StarviosViewerApp:
             font=("Arial", 8)
         ).grid(row=7, column=1, sticky="w", padx=8)
 
-        settings.columnconfigure(1, weight=1)
+        # Coluna lateral com informações do desenvolvedor e links do OldToPlay.
+        info_panel = tk.Frame(
+            settings,
+            bg="#252832",
+            padx=12,
+            pady=10
+        )
+        info_panel.grid(
+            row=0,
+            column=2,
+            rowspan=8,
+            sticky="nsew",
+            padx=(18, 2),
+            pady=2
+        )
+
+        tk.Label(
+            info_panel,
+            text="DESENVOLVIDO POR",
+            font=("Arial", 8, "bold"),
+            fg="#9ca3af",
+            bg="#252832"
+        ).pack(anchor="w")
+
+        tk.Label(
+            info_panel,
+            text="OldToPlay",
+            font=("Arial", 14, "bold"),
+            fg="#d946ef",
+            bg="#252832"
+        ).pack(anchor="w", pady=(3, 10))
+
+        social_links = [
+            ("starvios.com/oldtoplay", "https://starvios.com/oldtoplay"),
+            ("twitch.tv/oldtoplay", "https://twitch.tv/oldtoplay"),
+            ("kick.com/oldtoplay", "https://kick.com/oldtoplay"),
+            ("youtube.com/@oldtoplay", "https://youtube.com/@oldtoplay"),
+            ("tiktok.com/@oldtoplay", "https://tiktok.com/@oldtoplay"),
+        ]
+
+        for label, url in social_links:
+            link = tk.Label(
+                info_panel,
+                text=label,
+                font=("Arial", 8, "underline"),
+                fg="#d946ef",
+                bg="#252832",
+                cursor="hand2",
+                anchor="w"
+            )
+            link.pack(anchor="w", pady=3)
+            link.bind(
+                "<Button-1>",
+                lambda event, target=url: webbrowser.open(target)
+            )
+
+        # Mantém os controles à esquerda em largura compacta e reserva
+        # a terceira coluna para o painel do desenvolvedor.
+        settings.columnconfigure(0, weight=0)
+        settings.columnconfigure(1, weight=0)
+        settings.columnconfigure(2, weight=1, minsize=210)
 
         self.save_button = ttk.Button(
             main,
@@ -517,8 +578,7 @@ class StarviosViewerApp:
         content.pack(fill="both", expand=True)
 
         tk.Label(
-            content,
-            text="STARVIOS VIEWER COUNTER",
+            content,            text="STARVIOS VIEWER COUNTER",
             font=("Arial", 14, "bold"),
             fg="#d946ef",
             bg="#17191f"
