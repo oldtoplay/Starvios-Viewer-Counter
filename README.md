@@ -39,7 +39,7 @@ O aplicativo precisa estar aberto e o servidor local ativo para que a fonte func
 
 O identificador informado no aplicativo corresponde ao parâmetro técnico `_stream` utilizado pela consulta de espectadores. Não foi possível confirmar se esse valor é permanente por canal ou se está associado a cada transmissão ou a outro identificador interno da plataforma. Portanto, **não há garantia de que ele permaneça igual no futuro**.
 
-Se o contador deixar de atualizar, consulte novamente as informações técnicas da transmissão ao vivo na Starvios, confira o identificador vigente, atualize-o no aplicativo e teste a conexão. Consulte também [Como obter o ID da transmissão](docs/COMO-OBTER-ID.md), quando disponível.
+Se o contador deixar de atualizar, consulte novamente as informações técnicas da transmissão ao vivo na Starvios, confira o identificador vigente, atualize-o no aplicativo e teste a conexão. Consulte também o guia [Como obter o ID da transmissão](docs/COMO-OBTER-ID.md).
 
 ## Segurança do Windows
 
