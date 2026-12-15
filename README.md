@@ -84,6 +84,10 @@ O código-fonte está organizado em `app/`, os recursos visuais em `assets/` e o
 - https://youtube.com/@oldtoplay
 - https://tiktok.com/@oldtoplay
 
+## Compilação e publicação de versões
+
+O repositório inclui uma automação do GitHub Actions para gerar o pacote ZIP completo e um EXE standalone. Antes da primeira publicação, gere uma compilação de teste, valide os dois pacotes e só então publique a Release. Consulte [Como gerar pacotes e publicar uma versão](docs/PUBLICAR-RELEASE.md).
+
 ## Licença
 
 Este projeto é distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
