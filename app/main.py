@@ -897,7 +897,6 @@ class StarviosViewerApp:
                 text=f"Erro ao iniciar: {error}",
                 fg="#f87171"
             )
-
     def stop_server(self):
 
         if self.viewer_server:
@@ -997,3 +996,37 @@ class StarviosViewerApp:
 
     def tray_restore(self, icon=None, item=None):
         self.root.after(0, self.restore_window)
+
+    def restore_window(self):
+        self.root.deiconify()
+        self.root.state("normal")
+        self.root.lift()
+        self.root.focus_force()
+
+    def tray_toggle_server(self, icon=None, item=None):
+        self.root.after(0, self.toggle_server)
+
+    def tray_exit(self, icon=None, item=None):
+        self.root.after(0, self.quit_app)
+
+    def quit_app(self):
+        """Encerra definitivamente o servidor, o ícone e a aplicação."""
+        self.cancel_refresh()
+
+        if self.viewer_server:
+            self.viewer_server.stop()
+            self.viewer_server = None
+
+        if hasattr(self, "tray_icon"):
+            self.tray_icon.stop()
+
+        self.root.destroy()
+
+
+if __name__ == "__main__":
+
+    root = tk.Tk()
+
+    app = StarviosViewerApp(root)
+
+    root.mainloop()
