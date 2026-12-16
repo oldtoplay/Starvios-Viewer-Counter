@@ -20,9 +20,11 @@ class StarviosViewerApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Starvios Viewer Counter")
-        # Altura ajustada para reduzir o espaço vazio sem ocultar os controles.
-        self.root.geometry("700x820")
-        self.root.minsize(660, 800)
+        # Janela com tamanho fixo para manter todos os controles visíveis.
+        self.root.geometry("700x800")
+        self.root.minsize(700, 800)
+        self.root.maxsize(700, 800)
+        self.root.resizable(False, False)
         self.root.configure(bg="#17191f")
 
         self.config = load_config()

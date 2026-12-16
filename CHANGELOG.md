@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## v1.0.3 — 16/12/2026
+
+- Janela principal definida em tamanho fixo de 700 × 800 px.
+- Redimensionamento manual desativado, mantendo largura e altura constantes.
+- Altura inicial e mínima estabelecidas em 800 px.
+
 ## v1.0.2 — 16/12/2026
 
 - Aumentada a altura inicial da janela para 820 px e a altura mínima para 800 px, acomodando o novo controle de espaçamento sem cortar os controles inferiores.

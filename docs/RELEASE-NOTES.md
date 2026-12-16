@@ -1,12 +1,14 @@
-# Starvios Viewer Counter v1.0.2
+# Starvios Viewer Counter v1.0.3
 
-Esta versão corrige a altura da janela do aplicativo para acomodar o novo controle de espaçamento sem ocultar os controles inferiores.
+Esta versão fixa as dimensões da janela principal para manter todos os controles visíveis e evitar redimensionamentos acidentais.
 
 ## Alteração
 
-- Altura inicial da janela: 700 × 820 px.
-- Tamanho mínimo: 660 × 800 px.
-- Mantidos todos os controles e configurações da versão 1.0.1.
+- Tamanho fixo da janela: 700 × 800 px.
+- Altura inicial e mínima: 800 px.
+- Largura fixa: 700 px.
+- Redimensionamento manual desativado.
+- Mantidos todos os controles, ajustes do widget e configurações da versão 1.0.2.
 
 ## Recursos
 
