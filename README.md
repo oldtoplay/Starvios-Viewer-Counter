@@ -17,7 +17,8 @@ Aplicativo independente para acompanhar a quantidade de espectadores de uma tran
 - Widget local para uso no OBS Studio como fonte de navegador.
 - Personalização da família e do tamanho da fonte, cor do texto, plano de fundo, exibição e tamanho do logotipo e espaçamento entre a logo e o contador.
 - Widget alinhado à esquerda: o número de espectadores cresce somente para a direita, sem deslocar a logo ou o primeiro dígito.
-- Aplicativo Windows com área de notificação (system tray).
+- Aplicativo Windows com área de notificação (system tray) e botões com cantos arredondados.
+- Versão atual exibida na própria janela do aplicativo.
 - Configurações persistidas localmente em `config.ini`.
 
 ## Como utilizar (Windows)
@@ -30,6 +31,10 @@ Aplicativo independente para acompanhar a quantidade de espectadores de uma tran
 6. Mantenha o aplicativo aberto enquanto utilizar o contador no OBS.
 
 O pacote compilado é destinado a usuários Windows e não exige instalação separada do Python. **Não execute o EXE isoladamente da pasta do pacote**: os arquivos e diretórios distribuídos junto ao executável são necessários.
+
+**Sobre o arquivo `config.ini`:** ele não é incluído no ZIP de distribuição. Na primeira execução sem esse arquivo, o aplicativo usa as configurações padrão e continua funcionando normalmente. Ao clicar em **SALVAR CONFIGURAÇÕES** (ou iniciar o servidor), o arquivo é criado ao lado do executável.
+
+Ao atualizar, extraia os arquivos novos na mesma pasta da versão anterior: como o ZIP não contém `config.ini`, suas preferências e o ID da transmissão permanecem intactos. Se preferir instalar em outra pasta, copie seu `config.ini` atual para essa nova pasta, ao lado do executável.
 
 ## Configurar no OBS Studio
 

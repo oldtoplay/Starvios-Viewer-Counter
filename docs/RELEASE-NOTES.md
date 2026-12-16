@@ -1,14 +1,15 @@
-# Starvios Viewer Counter v1.0.3
+# Starvios Viewer Counter v1.0.4
 
-Esta versão fixa as dimensões da janela principal para manter todos os controles visíveis e evitar redimensionamentos acidentais.
+Esta versão aprimora a interface, identifica a versão diretamente na janela e preserva as configurações pessoais durante atualizações.
 
-## Alteração
+## Alterações
 
-- Tamanho fixo da janela: 700 × 800 px.
-- Altura inicial e mínima: 800 px.
-- Largura fixa: 700 px.
-- Redimensionamento manual desativado.
-- Mantidos todos os controles, ajustes do widget e configurações da versão 1.0.2.
+- Botões de ação com cantos arredondados.
+- Identificação da versão no subtítulo: VIEWER COUNTER - VER 1.0.4.
+- O ZIP de distribuição não inclui mais um config.ini padrão.
+- O aplicativo funciona normalmente sem config.ini, usando valores padrão; o arquivo é criado ao salvar as configurações.
+- Ao extrair a atualização na mesma pasta, o config.ini existente não é substituído.
+- Mantido o tamanho fixo da janela em 700 × 800 px.
 
 ## Recursos
 

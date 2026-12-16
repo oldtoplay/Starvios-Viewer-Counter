@@ -29,7 +29,10 @@ Verifique pelo menos:
 - O servidor local inicia e o widget abre em `http://127.0.0.1:8766/`.
 - A fonte de navegador funciona no OBS.
 - Minimizar para a bandeja, restaurar e sair continuam funcionando.
-- As configurações são gravadas localmente, sem sobrescrever ou depender de um arquivo de configuração pessoal incluído no pacote.
+- O ZIP de distribuição não contém `config.ini`.
+- Uma instalação limpa abre com valores padrão e cria `config.ini` ao salvar as configurações.
+- Extraia uma atualização na mesma pasta e confirme que um `config.ini` existente não foi removido ou substituído.
+- As configurações são gravadas localmente e não dependem de um arquivo pessoal incluído no pacote.
 
 ## 3. Publicar a Release
 
@@ -44,6 +47,6 @@ A automação compilará novamente os dois pacotes e criará uma Release com os 
 
 ## Próximas versões
 
-Use uma nova versão para cada atualização, por exemplo `1.0.1`, `1.1.0` ou `2.0.0`. Não reutilize uma tag já publicada.
+Use uma nova versão para cada atualização, por exemplo `1.0.4`, `1.1.0` ou `2.0.0`. Não reutilize uma tag já publicada.
 
 Também é possível publicar criando e enviando uma tag Git com o formato `vMAJOR.MINOR.PATCH`; tags iniciadas por `v` acionam a mesma automação.

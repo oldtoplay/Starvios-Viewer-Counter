@@ -59,7 +59,11 @@ jobs:
             throw "A pasta compilada onedir não foi encontrada."
           }
 
-          Copy-Item "config.ini.example" (Join-Path $packageDir "config.ini")
+          $configPath = Join-Path $packageDir "config.ini"
+          if (Test-Path $configPath) {
+            throw "O pacote de distribuição não deve incluir config.ini."
+          }
+
           Compress-Archive -Path $packageDir -DestinationPath "dist/Starvios-Viewer-Counter-Windows-x64.zip" -Force
 
       - name: Build standalone executable

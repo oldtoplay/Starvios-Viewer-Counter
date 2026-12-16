@@ -2,7 +2,7 @@
 import os
 import sys
 import tkinter as tk
-from tkinter import ttk, colorchooser
+from tkinter import ttk, colorchooser, font as tkfont
 import threading
 import queue
 import webbrowser
@@ -13,6 +13,187 @@ from PIL import Image
 from api import get_viewer_count
 from config import load_config, save_config, get_setting
 from server import ViewerServer
+
+
+APP_VERSION = "1.0.4"
+
+
+class RoundedButton(tk.Canvas):
+    """Botão desenhado em Canvas para manter cantos arredondados no Windows."""
+
+    def __init__(
+        self, master, text="", command=None,
+        bg="#374151", fg="#ffffff",
+        activebackground=None, activeforeground=None,
+        font=("Arial", 9, "bold"), padx=10, pady=6,
+        cursor="hand2", width=None, radius=9, **kwargs
+    ):
+        kwargs.pop("relief", None)
+
+        self._text = text
+        self._command = command
+        self._button_bg = bg
+        self._button_fg = fg
+        self._active_bg = activebackground or bg
+        self._active_fg = activeforeground or fg
+        self._button_state = "normal"
+        self._hover = False
+        self._pressed = False
+        self._padx = padx
+        self._pady = pady
+        self._radius = radius
+        self._font = tkfont.Font(master=master, font=font)
+
+        try:
+            canvas_bg = master.cget("bg")
+        except tk.TclError:
+            canvas_bg = "#17191f"
+
+        text_width = self._font.measure(self._text)
+        if width is not None:
+            text_width = max(text_width, int(width) * self._font.measure("0"))
+
+        self._requested_width = text_width + (2 * padx) + 16
+        self._requested_height = self._font.metrics("linespace") + (2 * pady) + 10
+
+        super().__init__(
+            master,
+            width=self._requested_width,
+            height=self._requested_height,
+            bg=canvas_bg,
+            bd=0,
+            highlightthickness=0,
+            relief="flat",
+            cursor=cursor,
+            takefocus=True
+        )
+
+        self.bind("<Configure>", self._redraw)
+        self.bind("<Enter>", self._on_enter)
+        self.bind("<Leave>", self._on_leave)
+        self.bind("<ButtonPress-1>", self._on_press)
+        self.bind("<ButtonRelease-1>", self._on_release)
+        self.bind("<Return>", lambda event: self.invoke())
+        self.bind("<space>", lambda event: self.invoke())
+        self._redraw()
+
+    def _colors(self):
+        if self._button_state == "disabled":
+            return "#4b5563", "#9ca3af"
+        if self._hover or self._pressed:
+            return self._active_bg, self._active_fg
+        return self._button_bg, self._button_fg
+
+    def _redraw(self, event=None):
+        self.delete("all")
+        width = max(self.winfo_width(), self._requested_width)
+        height = max(self.winfo_height(), self._requested_height)
+        left, top, right, bottom = 1, 1, width - 1, height - 1
+        radius = min(self._radius, (right - left) / 2, (bottom - top) / 2)
+        fill, text_color = self._colors()
+
+        self.create_rectangle(left + radius, top, right - radius, bottom,
+                              fill=fill, outline=fill, width=0)
+        self.create_rectangle(left, top + radius, right, bottom - radius,
+                              fill=fill, outline=fill, width=0)
+        self.create_oval(left, top, left + 2 * radius, top + 2 * radius,
+                         fill=fill, outline=fill, width=0)
+        self.create_oval(right - 2 * radius, top, right, top + 2 * radius,
+                         fill=fill, outline=fill, width=0)
+        self.create_oval(left, bottom - 2 * radius, left + 2 * radius, bottom,
+                         fill=fill, outline=fill, width=0)
+        self.create_oval(right - 2 * radius, bottom - 2 * radius, right, bottom,
+                         fill=fill, outline=fill, width=0)
+        self.create_text(width / 2, height / 2, text=self._text,
+                         fill=text_color, font=self._font)
+
+    def _on_enter(self, event=None):
+        self._hover = True
+        self._redraw()
+
+    def _on_leave(self, event=None):
+        self._hover = False
+        self._redraw()
+
+    def _on_press(self, event=None):
+        if self._button_state == "normal":
+            self._pressed = True
+            self._redraw()
+        return "break"
+
+    def _on_release(self, event=None):
+        was_pressed = self._pressed
+        self._pressed = False
+        self._redraw()
+        if (
+            was_pressed
+            and self._button_state == "normal"
+            and event is not None
+            and 0 <= event.x <= self.winfo_width()
+            and 0 <= event.y <= self.winfo_height()
+        ):
+            self.invoke()
+        return "break"
+
+    def invoke(self):
+        if self._button_state == "normal" and self._command:
+            return self._command()
+        return None
+
+    def configure(self, cnf=None, **kwargs):
+        options = {}
+        if isinstance(cnf, dict):
+            options.update(cnf)
+        elif cnf is not None:
+            return super().configure(cnf, **kwargs)
+        options.update(kwargs)
+
+        redraw = False
+        canvas_options = {}
+        for key, value in options.items():
+            if key == "text":
+                self._text = value
+                redraw = True
+            elif key == "command":
+                self._command = value
+            elif key in ("bg", "background"):
+                self._button_bg = value
+                redraw = True
+            elif key in ("fg", "foreground"):
+                self._button_fg = value
+                redraw = True
+            elif key == "activebackground":
+                self._active_bg = value
+                redraw = True
+            elif key == "activeforeground":
+                self._active_fg = value
+                redraw = True
+            elif key == "state":
+                self._button_state = value
+                redraw = True
+            elif key == "font":
+                self._font = tkfont.Font(master=self.master, font=value)
+                redraw = True
+            elif key == "padx":
+                self._padx = value
+                redraw = True
+            elif key == "pady":
+                self._pady = value
+                redraw = True
+            elif key == "relief":
+                pass
+            else:
+                canvas_options[key] = value
+
+        if redraw:
+            self._requested_width = self._font.measure(self._text) + (2 * self._padx) + 16
+            self._requested_height = self._font.metrics("linespace") + (2 * self._pady) + 10
+        if canvas_options:
+            super().configure(**canvas_options)
+        if redraw:
+            self._redraw()
+
+    config = configure
 
 
 class StarviosViewerApp:
@@ -99,7 +280,7 @@ class StarviosViewerApp:
 
         tk.Label(
             main,
-            text="VIEWER COUNTER",
+            text=f"VIEWER COUNTER - VER {APP_VERSION}",
             font=("Arial", 10, "bold"),
             fg="#ffffff",
             bg="#17191f"
@@ -123,7 +304,7 @@ class StarviosViewerApp:
         top_buttons.columnconfigure(0, weight=1)
         top_buttons.columnconfigure(1, weight=1)
 
-        self.test_button = tk.Button(
+        self.test_button = RoundedButton(
             top_buttons,
             text="TESTAR CONEXÃO",
             command=self.test_connection,
@@ -141,7 +322,7 @@ class StarviosViewerApp:
             row=0, column=0, sticky="ew", padx=(0, 4)
         )
 
-        self.exit_button = tk.Button(
+        self.exit_button = RoundedButton(
             top_buttons,
             text="ENCERRAR APLICATIVO",
             command=self.quit_app,
@@ -228,7 +409,7 @@ class StarviosViewerApp:
             fg="#d1d5db"
         ).grid(row=2, column=0, sticky="w", pady=5)
 
-        ttk.Button(
+        RoundedButton(
             settings,
             text="Escolher cor",
             command=self.choose_font_color
@@ -282,7 +463,7 @@ class StarviosViewerApp:
             fg="#d1d5db"
         ).grid(row=4, column=0, sticky="w", pady=5)
 
-        ttk.Button(
+        RoundedButton(
             settings,
             text="Escolher cor",
             command=self.choose_background_color
@@ -331,7 +512,7 @@ class StarviosViewerApp:
         gap_controls.grid(row=7, column=1, sticky="w", padx=8)
         self.logo_counter_gap_var = tk.IntVar(value=10)
 
-        tk.Button(
+        RoundedButton(
             gap_controls, text="−",
             command=lambda: self.adjust_logo_counter_gap(-1),
             bg="#374151", fg="#ffffff",
@@ -349,7 +530,7 @@ class StarviosViewerApp:
             gap_controls, text="px", bg="#17191f", fg="#9ca3af"
         ).pack(side="left", padx=(4, 5))
 
-        tk.Button(
+        RoundedButton(
             gap_controls, text="+",
             command=lambda: self.adjust_logo_counter_gap(1),
             bg="#374151", fg="#ffffff",
@@ -411,7 +592,7 @@ class StarviosViewerApp:
             justify="center"
         ).pack(anchor="center", pady=(0, 10))
 
-        self.about_button = tk.Button(
+        self.about_button = RoundedButton(
             info_panel,
             text="SOBRE",
             command=self.show_about,
@@ -433,7 +614,7 @@ class StarviosViewerApp:
         settings.columnconfigure(1, weight=0)
         settings.columnconfigure(2, weight=1, minsize=210)
 
-        self.save_button = ttk.Button(
+        self.save_button = RoundedButton(
             main,
             text="SALVAR CONFIGURAÇÕES",
             command=self.save_settings
@@ -510,7 +691,7 @@ class StarviosViewerApp:
             pady=(0, 8)
         )
 
-        self.server_toggle_button = tk.Button(
+        self.server_toggle_button = RoundedButton(
             left_column,
             text="INICIAR SERVIDOR",
             command=self.toggle_server,
@@ -526,7 +707,7 @@ class StarviosViewerApp:
         )
         self.server_toggle_button.pack(fill="x")
 
-        self.copy_url_button = tk.Button(
+        self.copy_url_button = RoundedButton(
             right_column,
             text="COPIAR URL PARA OBS",
             command=self.copy_widget_url,
@@ -611,7 +792,7 @@ class StarviosViewerApp:
             link.pack(anchor="w", pady=2)
             link.bind("<Button-1>", lambda event, target=url: webbrowser.open(target))
 
-        tk.Button(
+        RoundedButton(
             content,
             text="FECHAR",
             command=about.destroy,

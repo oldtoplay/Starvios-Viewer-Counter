@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## v1.0.4 — 16/12/2026
+
+- Botões de ação redesenhados com cantos arredondados.
+- Versão do aplicativo exibida após o texto VIEWER COUNTER.
+- Removido o config.ini padrão do ZIP de distribuição para preservar as configurações pessoais durante atualizações.
+- Aplicativo continua funcionando sem config.ini, usando padrões e criando o arquivo ao salvar as configurações.
+
 ## v1.0.3 — 16/12/2026
 
 - Janela principal definida em tamanho fixo de 700 × 800 px.
