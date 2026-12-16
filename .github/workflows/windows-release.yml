@@ -87,18 +87,19 @@ jobs:
           retention-days: 14
 
       - name: Determine release tag
-        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'v1.0.0'))
+        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'release v'))
         id: release
         shell: pwsh
         env:
           VERSION_INPUT: ${{ inputs.version }}
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           if ($env:EVENT_NAME -eq "push" -and $env:REF_NAME -like "v*") {
             $tag = $env:REF_NAME
-          } elseif ($env:EVENT_NAME -eq "push" -and $env:REF_NAME -eq "main") {
-            $tag = "v1.0.0"
+          } elseif ($env:EVENT_NAME -eq "push" -and $env:REF_NAME -eq "main" -and $env:HEAD_COMMIT_MESSAGE -match 'release (v\d+\.\d+\.\d+)') {
+            $tag = $Matches[1]
           } else {
             $version = $env:VERSION_INPUT.Trim()
             if ($version.StartsWith("v")) {
@@ -115,7 +116,7 @@ jobs:
           "tag=$tag" >> $env:GITHUB_OUTPUT
 
       - name: Publish GitHub Release
-        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'v1.0.0'))
+        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'release v'))
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

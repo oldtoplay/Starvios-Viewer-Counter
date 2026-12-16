@@ -20,6 +20,7 @@ DEFAULTS = {
     "background_color": "#000000",
     "show_logo": "false",
     "logo_size": "64",
+    "logo_counter_gap": "10",
     "server_port": "8766"
 }
 

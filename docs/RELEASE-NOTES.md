@@ -1,13 +1,15 @@
-# Starvios Viewer Counter v1.0.0
+# Starvios Viewer Counter v1.0.1
 
-Esta é a primeira versão pública estável do Starvios Viewer Counter.
+Esta versão aprimora o alinhamento do widget no OBS Studio e adiciona o ajuste fino do espaço entre o logotipo e o contador.
 
 ## Recursos
 
 - Aplicativo Windows independente para consultar a quantidade de espectadores de uma transmissão Starvios.
 - Widget local para uso como fonte de navegador no OBS Studio.
 - Atualização automática do contador a cada 10 segundos.
-- Personalização de fonte, tamanho, cor do texto, plano de fundo e exibição do logotipo.
+- Personalização de fonte, tamanho, cor do texto, plano de fundo, exibição e tamanho do logotipo e espaçamento entre a logo e o contador.
+- Alinhamento do widget à esquerda: a logo e o primeiro dígito permanecem fixos enquanto o número cresce somente para a direita.
+- Ajuste do espaço entre a logo e o contador de 0 a 100 px, em passos de 1 px (padrão: 10 px).
 - Servidor local para o OBS, com controle pela janela e pela bandeja do Windows.
 - Janela Sobre com os canais do desenvolvedor OldToPlay.
 - Layout compacto com contador e acesso à janela Sobre na lateral dos controles.

@@ -15,7 +15,8 @@ Aplicativo independente para acompanhar a quantidade de espectadores de uma tran
 - Consulta da quantidade de espectadores da transmissão configurada.
 - Atualização periódica do contador.
 - Widget local para uso no OBS Studio como fonte de navegador.
-- Personalização da família e do tamanho da fonte, cor do texto, plano de fundo e exibição do logotipo.
+- Personalização da família e do tamanho da fonte, cor do texto, plano de fundo, exibição e tamanho do logotipo e espaçamento entre a logo e o contador.
+- Widget alinhado à esquerda: o número de espectadores cresce somente para a direita, sem deslocar a logo ou o primeiro dígito.
 - Aplicativo Windows com área de notificação (system tray).
 - Configurações persistidas localmente em `config.ini`.
 

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## v1.0.1 — 15/12/2026
+
+- Alinhamento do conjunto logo + contador à esquerda do widget, mantendo o crescimento dos dígitos somente para a direita.
+- Novo ajuste de espaçamento entre a logo e o número de espectadores, de 0 a 100 px, em passos de 1 px.
+- Espaçamento padrão mantido em 10 px para preservar a aparência anterior.
+
 ## Versão inicial
 
 - Aplicativo Windows para consultar espectadores da Starvios.

@@ -83,7 +83,8 @@ class ViewerRequestHandler(BaseHTTPRequestHandler):
             "background_mode": get_setting(config, "background_mode"),
             "background_color": get_setting(config, "background_color"),
             "show_logo": get_setting(config, "show_logo").lower() == "true",
-            "logo_size": int(get_setting(config, "logo_size"))
+            "logo_size": int(get_setting(config, "logo_size")),
+            "logo_counter_gap": int(get_setting(config, "logo_counter_gap"))
         }
 
         self.send_json(settings)

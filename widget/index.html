@@ -13,7 +13,7 @@
             height: 100%;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 10px;
         }
         #logo {
@@ -40,6 +40,7 @@
     <script>
         const counter = document.getElementById("counter");
         const logo = document.getElementById("logo");
+        const container = document.getElementById("container");
 
         async function loadConfig() {
             try {
@@ -59,6 +60,7 @@
                 logo.style.display = config.show_logo ? "block" : "none";
                 logo.style.width = config.logo_size + "px";
                 logo.style.height = config.logo_size + "px";
+                container.style.gap = config.logo_counter_gap + "px";
             } catch (error) {
                 console.error("Erro ao carregar configurações:", error);
             }

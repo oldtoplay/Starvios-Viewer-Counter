@@ -320,11 +320,41 @@ class StarviosViewerApp:
 
         tk.Label(
             settings,
-            text="Pixels (16 a 200)",
+            text="Espaçamento logo/contador",
             bg="#17191f",
-            fg="#9ca3af",
-            font=("Arial", 8)
-        ).grid(row=7, column=1, sticky="w", padx=8)
+            fg="#d1d5db"
+        ).grid(row=7, column=0, sticky="w", pady=5)
+
+        gap_controls = tk.Frame(settings, bg="#17191f")
+        gap_controls.grid(row=7, column=1, sticky="w", padx=8)
+        self.logo_counter_gap_var = tk.IntVar(value=10)
+
+        tk.Button(
+            gap_controls, text="−",
+            command=lambda: self.adjust_logo_counter_gap(-1),
+            bg="#374151", fg="#ffffff",
+            activebackground="#4b5563", activeforeground="#ffffff",
+            font=("Arial", 9, "bold"), relief="flat",
+            width=3, padx=0, pady=3, cursor="hand2"
+        ).pack(side="left", padx=(0, 5))
+
+        ttk.Entry(
+            gap_controls, textvariable=self.logo_counter_gap_var,
+            state="readonly", justify="center", width=5
+        ).pack(side="left")
+
+        tk.Label(
+            gap_controls, text="px", bg="#17191f", fg="#9ca3af"
+        ).pack(side="left", padx=(4, 5))
+
+        tk.Button(
+            gap_controls, text="+",
+            command=lambda: self.adjust_logo_counter_gap(1),
+            bg="#374151", fg="#ffffff",
+            activebackground="#4b5563", activeforeground="#ffffff",
+            font=("Arial", 9, "bold"), relief="flat",
+            width=3, padx=0, pady=3, cursor="hand2"
+        ).pack(side="left")
 
         # Painel lateral: contador de espectadores e acesso à janela Sobre.
         info_panel = tk.Frame(
@@ -637,6 +667,15 @@ class StarviosViewerApp:
             get_setting(self.config, "logo_size")
         )
 
+        self.logo_counter_gap_var.set(
+            int(get_setting(self.config, "logo_counter_gap"))
+        )
+
+    def adjust_logo_counter_gap(self, amount):
+        """Ajusta o espaço entre a logo e o contador em passos de 1 px."""
+        current = int(self.logo_counter_gap_var.get())
+        self.logo_counter_gap_var.set(max(0, min(100, current + amount)))
+
     def choose_font_color(self):
 
         color = colorchooser.askcolor(
@@ -662,6 +701,7 @@ class StarviosViewerApp:
         try:
             font_size = int(self.font_size.get())
             logo_size = int(self.logo_size.get())
+            logo_counter_gap = int(self.logo_counter_gap_var.get())
 
             if not 12 <= font_size <= 150:
                 raise ValueError
@@ -669,9 +709,12 @@ class StarviosViewerApp:
             if not 16 <= logo_size <= 200:
                 raise ValueError
 
+            if not 0 <= logo_counter_gap <= 100:
+                raise ValueError
+
         except ValueError:
             self.status_label.config(
-                text="Verifique os tamanhos da fonte e da logo.",
+                text="Verifique os tamanhos da fonte, da logo e do espaçamento.",
                 fg="#f87171"
             )
             return False
@@ -703,6 +746,7 @@ class StarviosViewerApp:
         )
 
         self.config["GENERAL"]["logo_size"] = str(logo_size)
+        self.config["GENERAL"]["logo_counter_gap"] = str(logo_counter_gap)
 
         save_config(self.config)
 
