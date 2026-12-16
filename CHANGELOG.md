@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## v1.0.8 — 15/12/2026
+
+- Adicionado o logotipo S da Starvios como ícone do executável Windows, tanto na versão standalone quanto no executável incluído no ZIP.
+- Aplicado o mesmo ícone à janela principal e à barra de tarefas, mantendo o ícone original do System Tray.
+
 ## v1.0.7 — 16/12/2026
 
 - Corrigido o texto abaixo do contador de espectadores para aparecer em uma única linha: “Starvios Viewer Counter - Projeto independente”.

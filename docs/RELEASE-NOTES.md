@@ -1,17 +1,19 @@
-# Starvios Viewer Counter v1.0.7
+# Starvios Viewer Counter v1.0.8
 
-Esta versão corrige a identificação abaixo do contador de espectadores na janela principal.
+Esta versão aplica o logotipo S da Starvios como ícone do aplicativo Windows.
 
 ## Alterações
 
-- Texto abaixo do contador agora aparece em uma única linha: “Starvios Viewer Counter - Projeto independente”.
+- Adicionado `assets/starvios.ico`, criado a partir do mesmo logotipo S já usado no System Tray, com diferentes resoluções e fundo transparente.
+- O ícone é incorporado ao executável standalone e ao executável incluído no pacote ZIP.
+- A janela principal e a barra de tarefas também usam o mesmo ícone.
 - Mantida a janela Sobre ampliada para 390 × 380 px, com espaço inferior suficiente para o botão FECHAR.
 - Mantidos os botões arredondados e a verificação automática de novas versões da versão 1.0.5.
 
 ## Recursos preservados
 
 - Botões de ação com cantos discretamente arredondados, usando um único contorno contínuo.
-- Identificação da versão no subtítulo: VIEWER COUNTER - VER 1.0.5.
+- Identificação da versão no subtítulo: VIEWER COUNTER - VER 1.0.8.
 - Verificação automática da última Release pública do GitHub durante a inicialização.
 - Quando há uma versão mais recente, aparece o aviso "(Nova versão X.Y.Z disponível)" e o botão VISUALIZAR, que abre a página da Release.
 - Se não houver atualização ou a consulta falhar, o aviso e o botão não são exibidos.

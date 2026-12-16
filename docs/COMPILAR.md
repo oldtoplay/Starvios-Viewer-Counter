@@ -30,7 +30,7 @@ python app\main.py
 Na raiz do projeto, execute:
 
 ```powershell
-pyinstaller --noconfirm --clean --onedir --windowed --name "Starvios Viewer Counter" --paths app --add-data "assets;assets" --add-data "widget;widget" app/main.py
+pyinstaller --noconfirm --clean --onedir --windowed --icon "assets\starvios.ico" --name "Starvios Viewer Counter" --paths app --add-data "assets;assets" --add-data "widget;widget" app/main.py
 ```
 
 O resultado será criado em:

@@ -46,13 +46,13 @@ jobs:
       - name: Validate Python source and application entry point
         run: |
           python -m py_compile app/main.py app/api.py app/config.py app/server.py
-          python -c 'from pathlib import Path; s=Path("app/main.py").read_text(encoding="utf-8"); required=("if __name__ == \"__main__\":", "root.mainloop()", "def show_about(self):", "APP_VERSION = \"1.0.7\"", "class RoundedButton(tk.Canvas):", "def fetch_latest_release(self):", "def open_latest_release(self):"); missing=[item for item in required if item not in s]; assert not missing, f"Source validation failed: {missing}"'
+          python -c 'from pathlib import Path; p=Path("assets/starvios.ico"); assert p.is_file() and p.stat().st_size > 0, "Icon file is missing"; s=Path("app/main.py").read_text(encoding="utf-8"); required=("if __name__ == \"__main__\":", "root.mainloop()", "def show_about(self):", "APP_VERSION = \"1.0.8\"", "self.root.iconbitmap(window_icon_path)", "class RoundedButton(tk.Canvas):", "def fetch_latest_release(self):", "def open_latest_release(self):"); missing=[item for item in required if item not in s]; assert not missing, f"Source validation failed: {missing}"'
 
       - name: Build onedir package
         shell: pwsh
         run: |
           $root = (Get-Location).Path
-          pyinstaller --noconfirm --clean --onedir --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onedir" --workpath "build/onedir" --specpath "build/spec-onedir" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
+          pyinstaller --noconfirm --clean --onedir --windowed --icon "$root\assets\starvios.ico" --name "Starvios Viewer Counter" --paths app --distpath "dist/onedir" --workpath "build/onedir" --specpath "build/spec-onedir" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
 
           $packageDir = "dist/onedir/Starvios Viewer Counter"
           if (!(Test-Path $packageDir)) {
@@ -70,7 +70,7 @@ jobs:
         shell: pwsh
         run: |
           $root = (Get-Location).Path
-          pyinstaller --noconfirm --clean --onefile --windowed --name "Starvios Viewer Counter" --paths app --distpath "dist/onefile" --workpath "build/onefile" --specpath "build/spec-onefile" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
+          pyinstaller --noconfirm --clean --onefile --windowed --icon "$root\assets\starvios.ico" --name "Starvios Viewer Counter" --paths app --distpath "dist/onefile" --workpath "build/onefile" --specpath "build/spec-onefile" --add-data "$root\assets;assets" --add-data "$root\widget;widget" app/main.py
 
           $exe = "dist/onefile/Starvios Viewer Counter.exe"
           if (!(Test-Path $exe)) {

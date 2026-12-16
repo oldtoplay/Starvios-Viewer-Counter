@@ -19,7 +19,7 @@ from config import load_config, save_config, get_setting
 from server import ViewerServer
 
 
-APP_VERSION = "1.0.7"
+APP_VERSION = "1.0.8"
 
 
 class RoundedButton(tk.Canvas):
@@ -216,6 +216,23 @@ class StarviosViewerApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Starvios Viewer Counter")
+
+        # Usa o mesmo logotipo S no ícone da janela e da barra de tarefas.
+        if getattr(sys, "frozen", False):
+            resource_dir = sys._MEIPASS
+        else:
+            resource_dir = os.path.dirname(
+                os.path.dirname(os.path.abspath(__file__))
+            )
+
+        window_icon_path = os.path.join(
+            resource_dir, "assets", "starvios.ico"
+        )
+        try:
+            self.root.iconbitmap(window_icon_path)
+        except tk.TclError:
+            pass
+
         # Janela com tamanho fixo para manter todos os controles visíveis.
         self.root.geometry("700x800")
         self.root.minsize(700, 800)
