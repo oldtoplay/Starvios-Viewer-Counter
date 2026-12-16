@@ -19,6 +19,7 @@ Aplicativo independente para acompanhar a quantidade de espectadores de uma tran
 - Widget alinhado à esquerda: o número de espectadores cresce somente para a direita, sem deslocar a logo ou o primeiro dígito.
 - Aplicativo Windows com área de notificação (system tray) e botões com cantos arredondados.
 - Versão atual exibida na própria janela do aplicativo.
+- Verificação automática de novas versões publicadas no GitHub; quando houver atualização, a janela mostra a versão disponível e um botão para abrir a página de downloads.
 - Configurações persistidas localmente em `config.ini`.
 
 ## Como utilizar (Windows)
@@ -64,6 +65,7 @@ Baixe os arquivos somente pela seção **Releases** deste repositório e confira
 - O aplicativo consulta a API utilizada pela plataforma Starvios para obter o número de espectadores.
 - O widget OBS é servido localmente pelo próprio aplicativo, por padrão em `http://127.0.0.1:8766/`.
 - O arquivo `config.ini` armazena localmente o ID da transmissão e as preferências visuais.
+- Na inicialização, o aplicativo consulta os metadados públicos da última Release no GitHub para verificar se existe uma versão mais recente. Essa consulta não envia o ID da transmissão nem as configurações locais.
 - Não publique seu `config.ini` pessoal: ele pode conter identificadores associados à sua transmissão.
 
 ## Código-fonte e desenvolvimento

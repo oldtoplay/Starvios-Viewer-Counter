@@ -1,10 +1,14 @@
 
+import json
+import math
 import os
+import re
 import sys
 import tkinter as tk
 from tkinter import ttk, colorchooser, font as tkfont
 import threading
 import queue
+import urllib.request
 import webbrowser
 
 import pystray
@@ -15,7 +19,7 @@ from config import load_config, save_config, get_setting
 from server import ViewerServer
 
 
-APP_VERSION = "1.0.4"
+APP_VERSION = "1.0.5"
 
 
 class RoundedButton(tk.Canvas):
@@ -26,7 +30,7 @@ class RoundedButton(tk.Canvas):
         bg="#374151", fg="#ffffff",
         activebackground=None, activeforeground=None,
         font=("Arial", 9, "bold"), padx=10, pady=6,
-        cursor="hand2", width=None, radius=9, **kwargs
+        cursor="hand2", width=None, radius=5, **kwargs
     ):
         kwargs.pop("relief", None)
 
@@ -92,18 +96,29 @@ class RoundedButton(tk.Canvas):
         radius = min(self._radius, (right - left) / 2, (bottom - top) / 2)
         fill, text_color = self._colors()
 
-        self.create_rectangle(left + radius, top, right - radius, bottom,
-                              fill=fill, outline=fill, width=0)
-        self.create_rectangle(left, top + radius, right, bottom - radius,
-                              fill=fill, outline=fill, width=0)
-        self.create_oval(left, top, left + 2 * radius, top + 2 * radius,
-                         fill=fill, outline=fill, width=0)
-        self.create_oval(right - 2 * radius, top, right, top + 2 * radius,
-                         fill=fill, outline=fill, width=0)
-        self.create_oval(left, bottom - 2 * radius, left + 2 * radius, bottom,
-                         fill=fill, outline=fill, width=0)
-        self.create_oval(right - 2 * radius, bottom - 2 * radius, right, bottom,
-                         fill=fill, outline=fill, width=0)
+        # Um único polígono cria o retângulo com cantos pequenos e contínuos.
+        # Isso evita o aspecto de círculos separados em cada canto.
+        points = []
+        corners = (
+            (right - radius, top + radius, -90),
+            (right - radius, bottom - radius, 0),
+            (left + radius, bottom - radius, 90),
+            (left + radius, top + radius, 180),
+        )
+        for center_x, center_y, start_angle in corners:
+            for angle_step in range(0, 91, 15):
+                angle = math.radians(start_angle + angle_step)
+                points.extend((
+                    center_x + radius * math.cos(angle),
+                    center_y + radius * math.sin(angle)
+                ))
+
+        self.create_polygon(
+            *points,
+            fill=fill,
+            outline=fill,
+            width=0
+        )
         self.create_text(width / 2, height / 2, text=self._text,
                          fill=text_color, font=self._font)
 
@@ -218,6 +233,7 @@ class StarviosViewerApp:
 
         self.viewer_server = None
         self.widget_url = ""
+        self.latest_release_url = ""
 
         self.font_color = "#FFFFFF"
         self.background_color = "#000000"
@@ -228,6 +244,7 @@ class StarviosViewerApp:
         self.setup_system_tray()
 
         self.root.after(200, self.process_queue)
+        self.root.after(500, self.check_for_updates)
         self.root.protocol("WM_DELETE_WINDOW", self.close_app)
 
     # --------------------------------------------------
@@ -278,13 +295,39 @@ class StarviosViewerApp:
             bg="#17191f"
         ).pack(anchor="w")
 
-        tk.Label(
-            main,
+        version_row = tk.Frame(main, bg="#17191f")
+        version_row.pack(fill="x", pady=(0, 15))
+
+        self.version_label = tk.Label(
+            version_row,
             text=f"VIEWER COUNTER - VER {APP_VERSION}",
             font=("Arial", 10, "bold"),
             fg="#ffffff",
             bg="#17191f"
-        ).pack(anchor="w", pady=(0, 15))
+        )
+        self.version_label.pack(side="left", anchor="w")
+
+        self.update_notice = tk.Label(
+            version_row,
+            text="",
+            font=("Arial", 8, "bold"),
+            fg="#fbbf24",
+            bg="#17191f"
+        )
+
+        self.update_button = RoundedButton(
+            version_row,
+            text="VISUALIZAR",
+            command=self.open_latest_release,
+            bg="#374151",
+            fg="#ffffff",
+            activebackground="#4b5563",
+            activeforeground="#ffffff",
+            font=("Arial", 8, "bold"),
+            padx=8,
+            pady=2,
+            radius=4
+        )
 
         # ID da transmissão
         tk.Label(
@@ -989,14 +1032,77 @@ class StarviosViewerApp:
                 ("error", str(error), stream_id)
             )
 
+    def check_for_updates(self):
+        """Consulta a última Release do GitHub sem bloquear a interface."""
+        threading.Thread(
+            target=self.fetch_latest_release,
+            daemon=True
+        ).start()
+
+    def fetch_latest_release(self):
+        api_url = (
+            "https://api.github.com/repos/"
+            "oldtoplay/Starvios-Viewer-Counter/releases/latest"
+        )
+        request = urllib.request.Request(
+            api_url,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "Starvios-Viewer-Counter"
+            }
+        )
+
+        try:
+            with urllib.request.urlopen(request, timeout=6) as response:
+                release_data = json.loads(response.read().decode("utf-8"))
+
+            tag_name = str(release_data.get("tag_name", "")).strip()
+            match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", tag_name)
+            if not match:
+                return
+
+            latest_tuple = tuple(int(part) for part in match.groups())
+            current_tuple = tuple(int(part) for part in APP_VERSION.split("."))
+
+            if latest_tuple > current_tuple:
+                latest_version = ".".join(match.groups())
+                release_url = release_data.get("html_url") or (
+                    "https://github.com/oldtoplay/"
+                    "Starvios-Viewer-Counter/releases/latest"
+                )
+                self.result_queue.put((
+                    "update_available",
+                    latest_version,
+                    release_url
+                ))
+
+        except Exception:
+            # Falhas de rede ou limite da API não impedem o uso do aplicativo.
+            return
+
+    def open_latest_release(self):
+        """Abre a página da Release mais recente para visualizar os downloads."""
+        if self.latest_release_url:
+            webbrowser.open(self.latest_release_url)
+
     def process_queue(self):
 
         try:
             while True:
 
-                result_type, data, stream_id = (
-                    self.result_queue.get_nowait()
-                )
+                queue_item = self.result_queue.get_nowait()
+
+                if queue_item[0] == "update_available":
+                    _, latest_version, release_url = queue_item
+                    self.latest_release_url = release_url
+                    self.update_notice.config(
+                        text=f"(Nova versão {latest_version} disponível)"
+                    )
+                    self.update_notice.pack(side="left", padx=(8, 0))
+                    self.update_button.pack(side="left", padx=(8, 0))
+                    continue
+
+                result_type, data, stream_id = queue_item
 
                 self.request_running = False
                 self.test_button.config(state="normal")

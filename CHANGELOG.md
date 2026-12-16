@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## v1.0.5 — 16/12/2026
+
+- Ajustado o desenho dos botões: cantos menores, suaves e contínuos, sem círculos aparentes.
+- Adicionada verificação automática da última Release pública do GitHub ao iniciar o aplicativo.
+- Quando há uma versão mais recente, a interface informa a versão disponível e exibe o botão VISUALIZAR.
+- Quando o aplicativo está atualizado ou não há conexão, o aviso e o botão permanecem ocultos.
+- A verificação ocorre em segundo plano e não envia dados da transmissão ou configurações pessoais.
+
 ## v1.0.4 — 16/12/2026
 
 - Botões de ação redesenhados com cantos arredondados.

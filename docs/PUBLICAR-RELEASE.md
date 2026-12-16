@@ -31,6 +31,7 @@ Verifique pelo menos:
 - Minimizar para a bandeja, restaurar e sair continuam funcionando.
 - O ZIP de distribuição não contém `config.ini`.
 - Uma instalação limpa abre com valores padrão e cria `config.ini` ao salvar as configurações.
+- A verificação de novas versões consulta a API pública de Releases do GitHub em segundo plano e não envia dados locais.
 - Extraia uma atualização na mesma pasta e confirme que um `config.ini` existente não foi removido ou substituído.
 - As configurações são gravadas localmente e não dependem de um arquivo pessoal incluído no pacote.
 

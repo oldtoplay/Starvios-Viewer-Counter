@@ -1,11 +1,15 @@
-# Starvios Viewer Counter v1.0.4
+# Starvios Viewer Counter v1.0.5
 
-Esta versão aprimora a interface, identifica a versão diretamente na janela e preserva as configurações pessoais durante atualizações.
+Esta versão refina os cantos dos botões e adiciona a verificação automática de novas versões publicadas no GitHub.
 
 ## Alterações
 
-- Botões de ação com cantos arredondados.
-- Identificação da versão no subtítulo: VIEWER COUNTER - VER 1.0.4.
+- Botões de ação com cantos discretamente arredondados, usando um único contorno contínuo.
+- Identificação da versão no subtítulo: VIEWER COUNTER - VER 1.0.5.
+- Verificação automática da última Release pública do GitHub durante a inicialização.
+- Quando há uma versão mais recente, aparece o aviso "(Nova versão X.Y.Z disponível)" e o botão VISUALIZAR, que abre a página da Release.
+- Se não houver atualização ou a consulta falhar, o aviso e o botão não são exibidos.
+- A verificação ocorre em segundo plano e não interfere na inicialização.
 - O ZIP de distribuição não inclui mais um config.ini padrão.
 - O aplicativo funciona normalmente sem config.ini, usando valores padrão; o arquivo é criado ao salvar as configurações.
 - Ao extrair a atualização na mesma pasta, o config.ini existente não é substituído.

@@ -46,7 +46,7 @@ jobs:
       - name: Validate Python source and application entry point
         run: |
           python -m py_compile app/main.py app/api.py app/config.py app/server.py
-          python -c 'from pathlib import Path; s=Path("app/main.py").read_text(encoding="utf-8"); required=("if __name__ == \"__main__\":", "root.mainloop()", "def show_about(self):"); missing=[item for item in required if item not in s]; assert not missing, f"Entry point validation failed: {missing}"'
+          python -c 'from pathlib import Path; s=Path("app/main.py").read_text(encoding="utf-8"); required=("if __name__ == \"__main__\":", "root.mainloop()", "def show_about(self):", "APP_VERSION = \"1.0.5\"", "class RoundedButton(tk.Canvas):", "def fetch_latest_release(self):", "def open_latest_release(self):"); missing=[item for item in required if item not in s]; assert not missing, f"Source validation failed: {missing}"'
 
       - name: Build onedir package
         shell: pwsh
