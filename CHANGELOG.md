@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## v1.0.6 — 16/12/2026
+
+- Aumentada a altura da janela Sobre de 330 px para 380 px para deixar o botão FECHAR totalmente visível, com espaço inferior adequado.
+
 ## v1.0.5 — 16/12/2026
 
 - Ajustado o desenho dos botões: cantos menores, suaves e contínuos, sem círculos aparentes.

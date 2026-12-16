@@ -19,7 +19,7 @@ from config import load_config, save_config, get_setting
 from server import ViewerServer
 
 
-APP_VERSION = "1.0.5"
+APP_VERSION = "1.0.6"
 
 
 class RoundedButton(tk.Canvas):
@@ -775,7 +775,7 @@ class StarviosViewerApp:
         """Exibe informações do desenvolvedor e links oficiais do canal."""
         about = tk.Toplevel(self.root)
         about.title("Sobre - Starvios Viewer Counter")
-        about.geometry("390x330")
+        about.geometry("390x380")
         about.resizable(False, False)
         about.configure(bg="#17191f")
         about.transient(self.root)
