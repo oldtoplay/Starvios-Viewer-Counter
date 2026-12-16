@@ -2,9 +2,13 @@
 
 O aplicativo consulta a quantidade de espectadores usando um identificador técnico enviado pela página da transmissão à API da Starvios. No desenvolvimento, a chamada observada utilizava o endpoint RPC `collaboration_viewer_count` e enviava o campo `_stream` no corpo da requisição.
 
+> **IMPORTANTE — A transmissão precisa estar ONLINE para obter o ID.**
+>
+> Inicie a live na Starvios antes de seguir este procedimento e mantenha-a online enquanto localiza o campo `_stream`. A requisição usada para identificar esse valor é gerada pela página da transmissão ao vivo. Com a live offline, a requisição ou o campo necessário pode não estar disponível.
+
 ## Consultar pelo navegador
 
-1. Abra a página do canal na Starvios enquanto a transmissão estiver ao vivo.
+1. Inicie a transmissão e confirme que ela está **ONLINE**. Em seguida, abra a página do canal na Starvios.
 2. Abra as ferramentas de desenvolvedor do navegador (geralmente `F12`).
 3. Acesse a aba **Network / Rede**.
 4. Selecione o filtro **Fetch/XHR** para exibir requisições feitas pela página.
