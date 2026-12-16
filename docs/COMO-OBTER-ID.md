@@ -17,6 +17,16 @@ O aplicativo consulta a quantidade de espectadores usando um identificador técn
 7. Localize o campo `_stream`. Copie somente o valor associado a esse campo.
 8. Cole o valor no campo **ID da transmissão (_stream)** do Starvios Viewer Counter e clique em **TESTAR CONEXÃO**.
 
+Na seção **Payload**, o campo pode aparecer em um trecho semelhante a este:
+
+```json
+{
+  "_stream": "EXEMPLO_DO_ID"
+}
+```
+
+> **Exemplo ilustrativo:** `EXEMPLO_DO_ID` é apenas um marcador, não um ID real. Na requisição da sua live, copie o valor que aparecer associado a `_stream`, sem copiar o nome do campo nem as aspas. O Payload pode conter outros campos; procure especificamente por `_stream`.
+
 Os nomes das abas e a apresentação dos dados podem variar entre navegadores. O identificador deve ser obtido da requisição da transmissão ao vivo; não use a URL pública do canal como se fosse o ID.
 
 ## Importante: estabilidade do STREAM_ID

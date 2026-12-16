@@ -53,6 +53,8 @@ O aplicativo precisa estar aberto e o servidor local ativo para que a fonte func
 > **IMPORTANTE — A transmissão precisa estar ONLINE para obter o ID.**
 >
 > Antes de procurar o valor `_stream`, inicie a live na Starvios e mantenha a transmissão online. É durante a transmissão ao vivo que a página gera a requisição usada para localizar esse identificador. Com a live offline, essa informação pode não estar disponível.
+>
+> Na aba **Payload**, procure um campo semelhante a `"_stream": "EXEMPLO_DO_ID"`. O texto é ilustrativo: copie somente o valor que aparecer na sua requisição, sem as aspas. Veja o exemplo visual no guia [Como obter o ID da transmissão](docs/COMO-OBTER-ID.md).
 
 O identificador informado no aplicativo corresponde ao parâmetro técnico `_stream` utilizado pela consulta de espectadores. Não foi possível confirmar se esse valor é permanente por canal ou se está associado a cada transmissão ou a outro identificador interno da plataforma. Portanto, **não há garantia de que ele permaneça igual no futuro**.
 
