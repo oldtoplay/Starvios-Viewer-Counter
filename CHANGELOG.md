@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## v1.0.7 — 16/12/2026
+
+- Corrigido o texto abaixo do contador de espectadores para aparecer em uma única linha: “Starvios Viewer Counter - Projeto independente”.
+
 ## v1.0.6 — 16/12/2026
 
 - Aumentada a altura da janela Sobre de 330 px para 380 px para deixar o botão FECHAR totalmente visível, com espaço inferior adequado.

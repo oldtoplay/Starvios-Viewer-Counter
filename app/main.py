@@ -19,7 +19,7 @@ from config import load_config, save_config, get_setting
 from server import ViewerServer
 
 
-APP_VERSION = "1.0.6"
+APP_VERSION = "1.0.7"
 
 
 class RoundedButton(tk.Canvas):
@@ -628,7 +628,7 @@ class StarviosViewerApp:
 
         tk.Label(
             info_panel,
-            text="Starvios Viewer Counter\\nProjeto independente",
+            text="Starvios Viewer Counter - Projeto independente",
             font=("Arial", 8),
             fg="#6b7280",
             bg="#252832",

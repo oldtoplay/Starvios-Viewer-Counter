@@ -1,10 +1,11 @@
-# Starvios Viewer Counter v1.0.6
+# Starvios Viewer Counter v1.0.7
 
-Esta versão corrige o espaço vertical da janela Sobre, garantindo que o botão FECHAR fique totalmente visível.
+Esta versão corrige a identificação abaixo do contador de espectadores na janela principal.
 
 ## Alterações
 
-- Janela Sobre ampliada para 390 × 380 px, com espaço inferior suficiente para o botão FECHAR.
+- Texto abaixo do contador agora aparece em uma única linha: “Starvios Viewer Counter - Projeto independente”.
+- Mantida a janela Sobre ampliada para 390 × 380 px, com espaço inferior suficiente para o botão FECHAR.
 - Mantidos os botões arredondados e a verificação automática de novas versões da versão 1.0.5.
 
 ## Recursos preservados
