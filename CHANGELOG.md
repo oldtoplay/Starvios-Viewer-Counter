@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## v1.0.2 — 16/12/2026
+
+- Aumentada a altura inicial da janela para 820 px e a altura mínima para 800 px, acomodando o novo controle de espaçamento sem cortar os controles inferiores.
+
 ## v1.0.1 — 15/12/2026
 
 - Alinhamento do conjunto logo + contador à esquerda do widget, mantendo o crescimento dos dígitos somente para a direita.

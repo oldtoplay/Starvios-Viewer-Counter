@@ -1,6 +1,12 @@
-# Starvios Viewer Counter v1.0.1
+# Starvios Viewer Counter v1.0.2
 
-Esta versão aprimora o alinhamento do widget no OBS Studio e adiciona o ajuste fino do espaço entre o logotipo e o contador.
+Esta versão corrige a altura da janela do aplicativo para acomodar o novo controle de espaçamento sem ocultar os controles inferiores.
+
+## Alteração
+
+- Altura inicial da janela: 700 × 820 px.
+- Tamanho mínimo: 660 × 800 px.
+- Mantidos todos os controles e configurações da versão 1.0.1.
 
 ## Recursos
 
