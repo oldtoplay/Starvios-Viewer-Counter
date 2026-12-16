@@ -21,11 +21,11 @@ Na seção **Payload**, o campo pode aparecer em um trecho semelhante a este:
 
 ```json
 {
-  "_stream": "EXEMPLO_DO_ID"
+  "_stream": "a8F3kP92LmX7qR4tV6nB"
 }
 ```
 
-> **Exemplo ilustrativo:** `EXEMPLO_DO_ID` é apenas um marcador, não um ID real. Na requisição da sua live, copie o valor que aparecer associado a `_stream`, sem copiar o nome do campo nem as aspas. O Payload pode conter outros campos; procure especificamente por `_stream`.
+> **ATENÇÃO: este código é fictício!** `a8F3kP92LmX7qR4tV6nB` foi inventado somente para mostrar como um ID pode aparecer: uma sequência de letras e números entre aspas. **Não copie esse exemplo**, pois ele não corresponde à sua transmissão. Na sua requisição, copie apenas o código que aparecer ao lado de `_stream`, sem copiar o nome do campo nem as aspas. O Payload pode conter outros campos; procure especificamente por `_stream`.
 
 Os nomes das abas e a apresentação dos dados podem variar entre navegadores. O identificador deve ser obtido da requisição da transmissão ao vivo; não use a URL pública do canal como se fosse o ID.
 
